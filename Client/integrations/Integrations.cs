@@ -19,7 +19,13 @@ namespace RAID_REVIEW {
                     LoggerInstance.Log.LogInfo("RAID_REVIEW :::: INFO :::: Found 'FIKA' Enabling Plugin Features for 'FIKA'.");
                     RAID_REVIEW.FIKA__DETECTED = true;
                 }
-                
+
+                if (RAID_REVIEW.DetectMod("com.fika.headless"))
+                {
+                    LoggerInstance.Log.LogInfo("RAID_REVIEW :::: INFO :::: Found FIKA Headless host.");
+                    RAID_REVIEW.FIKA_HEADLESS_HOST = true;
+                }
+
                 LoggerInstance.Log.LogInfo("RAID_REVIEW :::: INFO :::: Finished Searching For Supported Mods");
             }
             LoggerInstance.Log.LogInfo("RAID_REVIEW :::: INFO :::: RAID Settings Loaded");

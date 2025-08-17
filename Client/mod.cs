@@ -69,6 +69,7 @@ namespace RAID_REVIEW
         public static bool searchingForSainComponents = false;
         public static Dictionary<string, TrackingPlayer> updatedBots = new Dictionary<string, TrackingPlayer>();
         public static bool FIKA__DETECTED { get; set; } = false;
+        public static bool FIKA_HEADLESS_HOST { get; set; } = false;
 
         void Awake()
         {
@@ -176,6 +177,16 @@ namespace RAID_REVIEW
 
                         if (player == null)
                             continue;
+                        if (player.Profile.Nickname.StartsWith("headless_"))
+                        {
+                            // Skip headless FIKA client that is still technically a player.
+                            if (FIKA__DETECTED && player.Profile.Nickname.StartsWith("headless_"))
+                            {
+                                FIKA_HEADLESS_HOST = true;
+                                Logger.LogInfo("RAID_REVIEW :::: DEBUG :::: Running a FIKA Headless host. Ingoring the profile " + player.ProfileId + " from the review");
+                            }
+                            continue;
+                        }
 
                         TrackingPlayer trackingPlayer = new TrackingPlayer();
                         bool isBeingTracked = trackingPlayers.TryGetValue(player.ProfileId, out trackingPlayer);
@@ -206,6 +217,7 @@ namespace RAID_REVIEW
                                 trackingPlayer.mod_SAIN_brain = "PMC";
                             }
 
+                            Logger.LogInfo("RAID_REVIEW :::: DEBUG :::: Created TrackingPlayer for profile " + trackingPlayer.profileId + " (nickname: " + trackingPlayer.name + ", type: " + trackingPlayer.type + ")");
                             trackingPlayers[trackingPlayer.profileId] = trackingPlayer;
                             Telemetry.Send("PLAYER", JsonConvert.SerializeObject(trackingPlayer));
 
