@@ -177,16 +177,12 @@ namespace RAID_REVIEW
 
                         if (player == null)
                             continue;
-                        if (player.Profile.Nickname.StartsWith("headless_"))
+                        // Skip headless FIKA client that is still technically a player.
+                        if (player.Profile.Nickname.StartsWith("headless_") && FIKA__DETECTED)
                         {
-                            // Skip headless FIKA client that is still technically a player.
-                            if (FIKA__DETECTED && player.Profile.Nickname.StartsWith("headless_"))
-                            {
-                                FIKA_HEADLESS_HOST = true;
-                                Logger.LogInfo("RAID_REVIEW :::: DEBUG :::: Running a FIKA Headless host. Ingoring the profile " + player.ProfileId + " from the review");
-                            }
+                            Logger.LogInfo("RAID_REVIEW :::: DEBUG :::: Running a FIKA Headless host. Ingoring the profile " + player.ProfileId + " from the review");
                             continue;
-                        }
+                        }                        
 
                         TrackingPlayer trackingPlayer = new TrackingPlayer();
                         bool isBeingTracked = trackingPlayers.TryGetValue(player.ProfileId, out trackingPlayer);
