@@ -572,6 +572,10 @@ export default function MapComponent({ raidData, raidId, positions, intl_dir, co
                         })
                     L.circle(endOfLine, { radius: proportionalScale, color: pickedColor, fillOpacity: 1, fillRule: 'nonzero' })
                         .addTo(MAP)
+                        .bindTooltip(`
+                            <strong>${transliterateCyrillicToLatin(intl(player.name, intl_dir))}</strong><br/>
+                            ${getPlayerDifficultyAndBrain(player)}
+                        `, { direction: 'top' })
                         .on('click', () => {
                             setFollowPlayer(playerId)
                             setFollowPlayerZoomed(false)
@@ -588,7 +592,12 @@ export default function MapComponent({ raidData, raidId, positions, intl_dir, co
                             setFollowPlayerZoomed(false)
                         })
                     if (!isPlayerDead) {
-                        L.circle(endOfLine, { radius: proportionalScale, color: pickedColor, opacity: focusedOpacityCircle, fillOpacity: 1, fillRule: 'nonzero' }).addTo(MAP)
+                        L.circle(endOfLine, { radius: proportionalScale, color: pickedColor, opacity: focusedOpacityCircle, fillOpacity: 1, fillRule: 'nonzero' })
+                            .addTo(MAP)
+                            .bindTooltip(`
+                                <strong>${transliterateCyrillicToLatin(intl(player.name, intl_dir))}</strong><br/>
+                                ${getPlayerDifficultyAndBrain(player)}
+                            `, { direction: 'top' })
                         if (followPlayer === playerId) {
                             MAP.panTo(endOfLine, 4)
                         }
@@ -605,7 +614,12 @@ export default function MapComponent({ raidData, raidId, positions, intl_dir, co
                             setFollowPlayerZoomed(false)
                         })
                     if (!isPlayerDead) {
-                        L.circle(endOfLine, { radius: proportionalScale, color: pickedColor, fillOpacity: 1, fillRule: 'nonzero' }).addTo(MAP)
+                        L.circle(endOfLine, { radius: proportionalScale, color: pickedColor, fillOpacity: 1, fillRule: 'nonzero' })
+                            .addTo(MAP)
+                            .bindTooltip(`
+                                <strong>${transliterateCyrillicToLatin(intl(player.name, intl_dir))}</strong><br/>
+                                ${getPlayerDifficultyAndBrain(player)}
+                            `, { direction: 'top' })
                         if (followPlayer === playerId) {
                             if (!followPlayerZoomed) {
                                 // This is here to make sure the user can adjust zoom as a player is followed
